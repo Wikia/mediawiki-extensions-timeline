@@ -26,7 +26,10 @@ class Timeline implements ParserFirstCallInitHook {
 	/**
 	 * Bump when some change requires re-rendering all timelines
 	 */
-	private const int CACHE_VERSION = 3;
+	// Fandom change - start
+	// LOREE-171 re-rendered all timelines with version 4. Stored images use hashes from this version.
+	private const int CACHE_VERSION = 4;
+	// Fandom change - end
 
 	private static ?FileBackend $backend = null;
 
