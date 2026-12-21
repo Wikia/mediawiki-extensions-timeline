@@ -46,7 +46,9 @@ class Timeline implements ParserFirstCallInitHook {
 	 * users and record it in stats.
 	 */
 	public static function onTagHook( ?string $timelinesrc, array $args, Parser $parser ): string {
-		global $wgUploadPath;
+		// Fandom change - start
+		global $wgUploadPath, $wgTimelineUploadDir;
+		// Fandom change - end
 
 		$pOutput = $parser->getOutput();
 		$pOutput->addModuleStyles( [ 'ext.timeline.styles' ] );
@@ -73,8 +75,11 @@ class Timeline implements ParserFirstCallInitHook {
 		$hash = \Wikimedia\base_convert( sha1( serialize( $cacheOptions ) ), 16, 36, 31 );
 		$backend = self::getBackend();
 		// Storage destination path (excluding file extension)
-		// TODO: Implement $wgHashedUploadDirectory layout
-		$pathPrefix = $backend->getContainerStoragePath( 'timeline-render' ) . "/$hash";
+		// Fandom change - start
+		// Allow to override default upload dir via $wgTimelineUploadDir
+		// @author t-tomalak - PLATFORM-4961
+		$pathPrefix = $backend->getContainerStoragePath( ltrim( $wgTimelineUploadDir, '/' ) ) . "/$hash";
+		// Fandom change - end
 
 		$options += [
 			'pathPrefix' => $pathPrefix,
