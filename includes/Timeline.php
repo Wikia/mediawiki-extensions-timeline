@@ -39,14 +39,14 @@ class Timeline implements ParserFirstCallInitHook {
 	}
 
 	/**
-	 * Render timeline if necessary and display to users
+	 * Fandom change - start
+	 * Display a stored timeline image to users (PLATFORM-12018)
 	 *
 	 * Based on the user's input, calculate a unique hash for the requested
-	 * timeline. If it already exists in the FileBackend, serve it to the
-	 * user. Otherwise call renderTimeline().
-	 *
-	 * Specially catch any TimelineExceptions and display a nice error for
-	 * users and record it in stats.
+	 * timeline. If its PNG exists in the FileBackend, serve it to the user
+	 * without the image map. Otherwise show a message that EasyTimeline is
+	 * no longer available. Never call renderTimeline().
+	 * Fandom change - end
 	 */
 	public static function onTagHook( ?string $timelinesrc, array $args, Parser $parser ): string {
 		// Fandom change - start
